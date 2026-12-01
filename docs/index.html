@@ -12,8 +12,12 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system
 .bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;flex-wrap:wrap}
 .bar b{font-size:18px}.bar span{color:var(--mute);font-size:15px}
 .upd{margin-left:auto;font-size:14px;color:var(--mute)}
-.logo{display:flex;gap:3px}.logo i{width:14px;height:22px;border-radius:3px;display:block}
-.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:28px 0 18px}
+.logo{display:flex;gap:4px}.logo img{width:34px;height:34px;border-radius:50%;display:block}
+.head{margin:28px 0 18px}
+.mood{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:20px}
+.m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start}
+.mi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;color:var(--mute);overflow:hidden}.mi img{width:48px;height:48px;border-radius:50%}
+.ml2{font-size:13px;color:var(--mute)}.m strong{font-size:28px;line-height:1.1;font-variant-numeric:tabular-nums}.m p{margin:4px 0 0;font-size:14px;line-height:1.4}
 h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
 .sub{color:var(--mute);margin:0;max-width:62ch}
 .tally{display:flex;gap:10px;flex-wrap:wrap}
@@ -27,6 +31,7 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 .c{background:var(--card);border:1px solid var(--line);border-top-width:6px;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
 .L{border-top-color:var(--up)}.S{border-top-color:var(--dn)}
 .side{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:6px 10px;font-size:24px;font-weight:800;letter-spacing:.08em}
+.side img{width:34px;height:34px;border-radius:50%;background:var(--card)}
 .L .side{background:var(--up);color:var(--card)}.S .side{background:var(--dn);color:var(--card)}
 .top{display:flex;align-items:center;gap:12px}
 .sym{font-size:24px;font-weight:700;line-height:1.1;color:var(--ink);text-decoration:none}
@@ -50,7 +55,7 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 <body>
 <div class="wrap">
   <div class="bar">
-    <div class="logo" aria-hidden="true"><i style="background:var(--up)"></i><i style="background:var(--dn)"></i></div>
+    <div class="logo" aria-hidden="true"><img src="bull.png" alt=""><img src="bear.png" alt=""></div>
     <b>Signal Board</b><span>Sleeper Hold scanner</span>
     <span class="upd" id="upd">Loading…</span>
   </div>
@@ -59,11 +64,11 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
       <h1 id="title">Sleeper Hold setups</h1>
       <p class="sub" id="sub">Updates by itself every weekday after the close. Click a ticker to open its chart.</p>
     </div>
-    <div class="tally">
-      <div class="t"><div>Long</div><strong id="nL" style="color:var(--up)">0</strong></div>
-      <div class="t"><div>Short</div><strong id="nS" style="color:var(--dn)">0</strong></div>
-      <div class="t"><div>Strict (7 or 14)</div><strong id="nT">0</strong></div>
-    </div>
+  </div>
+  <div class="mood">
+    <div class="m"><div class="mi" style="background:var(--upbg)"><img src="bull.png" alt=""></div><div><div class="ml2">Long setups</div><strong id="nL" style="color:var(--up)">0</strong><p>Fell into a level, watching for a bounce.</p></div></div>
+    <div class="m"><div class="mi" style="background:var(--dnbg)"><img src="bear.png" alt=""></div><div><div class="ml2">Short setups</div><strong id="nS" style="color:var(--dn)">0</strong><p>Rose into a level, watching for a pullback.</p></div></div>
+    <div class="m"><div class="mi" style="background:var(--soft)"><svg viewBox="0 0 48 48" width="30" height="30" aria-hidden="true"><path d="M6 30 L16 22 L24 28 L32 18 L42 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><div class="ml2">Strict (count 7 or 14)</div><strong id="nT">0</strong><p>The strongest time counts.</p></div></div>
   </div>
   <div class="ctl" role="group" aria-label="Filter setups">
     <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -87,7 +92,7 @@ function card(r){
   const earn=String(r.earnings_check||'').startsWith('unknown')?'<div class="warn">Earnings date unknown, check before trading</div>':'';
   const sym=esc(r.symbol);
   return `<article class="c ${L?'L':'S'}">
-  <div class="side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${arrow}"/></svg>${L?'LONG':'SHORT'}</div>
+  <div class="side"><img src="${L?'bull':'bear'}.png" alt=""><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${arrow}"/></svg>${L?'LONG':'SHORT'}</div>
   <div class="top"><div><a class="sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.symbol)}" target="_blank" rel="noopener">${sym}</a><div class="dl">${L?'Bounce setup':'Pullback setup'}</div></div>
   <span class="tier ${st?'st':''}">${st?'Strict':'Loose'}</span></div>
   <div><div class="meter" role="img" aria-label="Time count ${n}">${cells}</div>
