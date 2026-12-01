@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sleeper Hold Scanner</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0f1319);--card:light-dark(#fff,#171c24);--line:light-dark(#e5e7eb,#2a313c);--ink:light-dark(#1d2433,#e5e7eb);--mute:light-dark(#4b5563,#9ca3af);--up:light-dark(#0a7d3b,#4ade80);--upbg:light-dark(#e7f5ec,#13301f);--dn:light-dark(#c42b2b,#f87171);--dnbg:light-dark(#fbeaea,#3a1a1a);--soft:light-dark(#f1f2f4,#232a35)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;flex-wrap:wrap}
+.bar b{font-size:18px}.bar span{color:var(--mute);font-size:15px}
+.upd{margin-left:auto;font-size:14px;color:var(--mute)}
+.logo{display:flex;gap:3px}.logo i{width:14px;height:22px;border-radius:3px;display:block}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin:28px 0 18px}
+h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--mute);margin:0;max-width:62ch}
+.tally{display:flex;gap:10px;flex-wrap:wrap}
+.t{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:96px}
+.t div{font-size:13px;color:var(--mute)}.t strong{font-size:28px;font-variant-numeric:tabular-nums}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.ctl button{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ctl button:focus-visible{outline:2px solid var(--up);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-top-width:6px;border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.L{border-top-color:var(--up)}.S{border-top-color:var(--dn)}
+.side{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;padding:6px 10px;font-size:24px;font-weight:800;letter-spacing:.08em}
+.L .side{background:var(--up);color:var(--card)}.S .side{background:var(--dn);color:var(--card)}
+.top{display:flex;align-items:center;gap:12px}
+.sym{font-size:24px;font-weight:700;line-height:1.1;color:var(--ink);text-decoration:none}
+.sym:hover{text-decoration:underline}
+.dl{font-size:14px;font-weight:600}.L .dl{color:var(--up)}.S .dl{color:var(--dn)}
+.tier{margin-left:auto;font-size:13px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tier.st{background:var(--ink);color:var(--bg)}
+.meter{display:grid;grid-template-columns:repeat(15,1fr);gap:3px}
+.meter i{height:10px;border-radius:2px;background:var(--soft)}
+.meter i.on{background:var(--mute)}.L .meter i.at{background:var(--up)}.S .meter i.at{background:var(--dn)}
+.ml{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.lv{font-size:14px;background:var(--soft);border-radius:8px;padding:8px 10px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;color:var(--mute)}
+.nums b{display:block;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.warn{font-size:13px;color:var(--dn)}
+.empty{grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--mute)}
+.fine{font-size:13px;color:var(--mute);margin-top:20px}
+@media(max-width:640px){.head{grid-template-columns:1fr}.upd{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar">
+    <div class="logo" aria-hidden="true"><i style="background:var(--up)"></i><i style="background:var(--dn)"></i></div>
+    <b>Signal Board</b><span>Sleeper Hold scanner</span>
+    <span class="upd" id="upd">Loading…</span>
+  </div>
+  <div class="head">
+    <div>
+      <h1 id="title">Sleeper Hold setups</h1>
+      <p class="sub" id="sub">Updates by itself every weekday after the close. Click a ticker to open its chart.</p>
+    </div>
+    <div class="tally">
+      <div class="t"><div>Long</div><strong id="nL" style="color:var(--up)">0</strong></div>
+      <div class="t"><div>Short</div><strong id="nS" style="color:var(--dn)">0</strong></div>
+      <div class="t"><div>Strict (7 or 14)</div><strong id="nT">0</strong></div>
+    </div>
+  </div>
+  <div class="ctl" role="group" aria-label="Filter setups">
+    <button type="button" data-f="all" aria-pressed="true">All</button>
+    <button type="button" data-f="LONG" aria-pressed="false">Long</button>
+    <button type="button" data-f="SHORT" aria-pressed="false">Short</button>
+    <button type="button" id="strict" aria-pressed="false">Strict only</button>
+  </div>
+  <div class="grid" id="grid" aria-live="polite"></div>
+  <p class="fine">Candidates only. Check trend lines and earnings on the chart. Not financial advice.</p>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],dirF='all',strictOnly=false;
+
+function card(r){
+  const L=r.direction==='LONG',n=+r.count||0,st=r.tier==='STRICT';
+  const cells=Array.from({length:15},(_,i)=>`<i class="${i+1===n?'at':i+1<n?'on':''}"></i>`).join('');
+  const arrow=L?'M5 15l7-7 7 7':'M5 9l7 7 7-7';
+  const earn=String(r.earnings_check||'').startsWith('unknown')?'<div class="warn">Earnings date unknown, check before trading</div>':'';
+  const sym=esc(r.symbol);
+  return `<article class="c ${L?'L':'S'}">
+  <div class="side"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${arrow}"/></svg>${L?'LONG':'SHORT'}</div>
+  <div class="top"><div><a class="sym" href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(r.symbol)}" target="_blank" rel="noopener">${sym}</a><div class="dl">${L?'Bounce setup':'Pullback setup'}</div></div>
+  <span class="tier ${st?'st':''}">${st?'Strict':'Loose'}</span></div>
+  <div><div class="meter" role="img" aria-label="Time count ${n}">${cells}</div>
+  <div class="ml"><span>Pivot ${esc(r.pivot_date)}</span><span>Count <b>${n}</b></span></div></div>
+  <div class="lv">${esc(r.levels)}</div>
+  <div class="nums"><div>Close<b>$${esc(r.close)}</b></div><div>Move in<b>${esc(r.move_pct)}%</b></div><div>Factors<b>${esc(r.n_factors)}</b></div></div>
+  ${earn}</article>`;
+}
+
+function render(){
+  const v=rows.filter(r=>(dirF==='all'||r.direction===dirF)&&(!strictOnly||r.tier==='STRICT'))
+    .sort((a,b)=>(a.tier==='STRICT'?0:1)-(b.tier==='STRICT'?0:1)||(+b.n_factors)-(+a.n_factors));
+  $('nL').textContent=rows.filter(r=>r.direction==='LONG').length;
+  $('nS').textContent=rows.filter(r=>r.direction==='SHORT').length;
+  $('nT').textContent=rows.filter(r=>r.tier==='STRICT').length;
+  $('grid').innerHTML=v.length?v.map(card).join(''):`<div class="empty">${rows.length?'No setups match these filters.':'No Sleeper Hold setups today. That happens on quiet days.'}</div>`;
+}
+
+document.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{
+  dirF=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+$('strict').addEventListener('click',e=>{strictOnly=!strictOnly;e.currentTarget.setAttribute('aria-pressed',strictOnly);render()});
+
+fetch('latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  rows=d.rows||[];
+  $('title').textContent=`Sleeper Hold setups for ${d.scan_date}`;
+  $('sub').textContent=`${d.n_scanned} US stocks scanned. Updates by itself every weekday after the close. Click a ticker to open its chart.`;
+  $('upd').textContent=`Updated ${d.generated||d.scan_date}`;
+  render();
+}).catch(()=>{$('upd').textContent='';$('grid').innerHTML='<div class="empty">The first scan hasn\'t run yet. Check back after 4:30 PM ET on a weekday.</div>'});
+}
+</script>
+</body>
+</html>

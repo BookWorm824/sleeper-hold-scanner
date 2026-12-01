@@ -1,0 +1,48 @@
+name: Daily scan
+
+on:
+  schedule:
+    # 21:30 UTC on weekdays = 4:30 PM ET in winter, 5:30 PM ET in summer (both after the close)
+    - cron: "30 21 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet yfinance pandas numpy requests
+      - name: Run scanner
+        run: |
+          mkdir -p out
+          python sleeper_scanner.py --no-open --outdir out --json docs/latest.json
+      - name: Save results
+        run: |
+          mkdir -p results
+          cp out/*.csv results/ 2>/dev/null || true
+          git config user.name "scanner-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/latest.json results
+          git commit -m "Scan results $(date -u +%F)" || echo "Nothing new"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4
