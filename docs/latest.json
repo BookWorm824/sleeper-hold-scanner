@@ -1,0 +1,22 @@
+{
+ "scan_date": "2026-12-01",
+ "n_scanned": 647,
+ "generated": "2026-12-01 04:57 PM ET",
+ "rows": [
+  {
+   "symbol": "VTR",
+   "direction": "LONG",
+   "tier": "loose",
+   "count": 11,
+   "levels": "fib 38.2%; pivot high 2026-04-09; pivot high 2026-04-17; pivot high 2026-06-11; pivot low 2026-05-07",
+   "n_factors": 5,
+   "close": 87.1,
+   "move_pct": -5.9,
+   "body_pct": 17.7,
+   "pivot_date": "2026-11-12",
+   "date": "2026-12-01",
+   "avg_vol_90d_M": 3.6,
+   "earnings_check": "ok"
+  }
+ ]
+}

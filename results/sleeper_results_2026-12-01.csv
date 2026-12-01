@@ -1,0 +1,2 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+VTR,LONG,loose,11,fib 38.2%; pivot high 2026-04-09; pivot high 2026-04-17; pivot high 2026-06-11; pivot low 2026-05-07,5,87.1,-5.9,17.7,2026-11-12,2026-12-01,3.6,ok
