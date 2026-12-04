@@ -1,7 +1,7 @@
 {
  "scan_date": "2026-12-03",
- "n_scanned": 652,
- "generated": "2026-12-03 04:08 PM ET",
+ "n_scanned": 653,
+ "generated": "2026-12-04 05:47 AM ET",
  "rows": [
   {
    "symbol": "PINS",
@@ -10,27 +10,12 @@
    "count": 7,
    "levels": "fib 61.8%; gap down 2026-10-26; pivot high 2026-06-05",
    "n_factors": 5,
-   "close": 21.56,
+   "close": 21.53,
    "move_pct": 37.1,
-   "body_pct": 18.9,
+   "body_pct": 16.8,
    "pivot_date": "2026-11-20",
    "date": "2026-12-03",
    "avg_vol_90d_M": 13.4,
-   "earnings_check": "ok"
-  },
-  {
-   "symbol": "FISV",
-   "direction": "LONG",
-   "tier": "loose",
-   "count": 11,
-   "levels": "pivot high 2026-08-31",
-   "n_factors": 3,
-   "close": 55.14,
-   "move_pct": -17.9,
-   "body_pct": 7.4,
-   "pivot_date": "2026-11-16",
-   "date": "2026-12-03",
-   "avg_vol_90d_M": 7.4,
    "earnings_check": "ok"
   }
  ]

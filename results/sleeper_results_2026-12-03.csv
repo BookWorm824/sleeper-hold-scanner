@@ -1,3 +1,2 @@
 symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
-PINS,SHORT,STRICT,7,fib 61.8%; gap down 2026-10-26; pivot high 2026-06-05,5,21.56,37.1,18.9,2026-11-20,2026-12-03,13.4,ok
-FISV,LONG,loose,11,pivot high 2026-08-31,3,55.14,-17.9,7.4,2026-11-16,2026-12-03,7.4,ok
+PINS,SHORT,STRICT,7,fib 61.8%; gap down 2026-10-26; pivot high 2026-06-05,5,21.53,37.1,16.8,2026-11-20,2026-12-03,13.4,ok
