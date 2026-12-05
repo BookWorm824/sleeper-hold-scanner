@@ -1,0 +1,7 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+NWSA,SHORT,loose,8,pivot high 2025-12-18; pivot high 2025-12-24; pivot low 2026-07-23,5,26.2,6.2,7.1,2026-11-20,2026-12-04,4.0,ok
+ZM,SHORT,loose,8,fib 38.2%; pivot high 2026-09-23; pivot low 2026-08-26,5,90.15,15.1,5.3,2026-11-20,2026-12-04,3.2,ok
+PLD,SHORT,loose,8,pivot low 2026-03-09; pivot low 2026-03-30,4,128.37,5.7,20.4,2026-11-20,2026-12-04,3.9,ok
+TRI,SHORT,loose,9,gap down 2026-11-09; pivot high 2026-09-03,4,110.27,12.2,16.8,2026-11-19,2026-12-04,1.7,ok
+TPG,SHORT,loose,8,pivot high 2026-11-04,3,48.65,15.5,21.1,2026-11-20,2026-12-04,2.8,ok
+CTSH,SHORT,loose,9,pivot high 2026-11-05,3,66.02,20.6,1.7,2026-11-19,2026-12-04,6.7,ok
