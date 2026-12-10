@@ -1,0 +1,10 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+CDNS,SHORT,loose,8,fib 38.2%; gap down 2026-11-16; pivot high 2025-12-29; pivot low 2026-07-17,5,311.87,15.0,11.3,2026-11-25,2026-12-09,2.3,ok
+ES,LONG,loose,8,pivot high 2026-04-09; pivot high 2026-05-26; pivot low 2026-08-11; pivot low 2026-11-19,5,71.18,-3.9,10.5,2026-11-25,2026-12-09,2.6,ok
+FE,LONG,loose,11,fib 50.0%; pivot low 2026-01-23; pivot low 2026-02-04; pivot low 2026-08-11; pivot low 2026-11-06,5,46.42,-3.8,18.9,2026-11-20,2026-12-09,4.4,ok
+IBM,SHORT,loose,12,fib 78.6%; gap down 2026-07-14; pivot low 2026-01-02; pivot low 2026-01-23,5,283.59,30.3,9.0,2026-11-19,2026-12-09,5.4,ok
+EVRG,LONG,loose,15,fib 38.2%; pivot high 2026-03-03; pivot high 2026-03-17; pivot high 2026-04-09; pivot high 2026-05-01; pivot high 2026-05-26; pivot high 2026-08-06; pivot high 2026-08-19; pivot low 2026-07-09; pivot low 2026-07-21,5,85.46,-5.6,23.0,2026-11-16,2026-12-09,2.2,ok
+PEP,LONG,loose,15,gap up 2026-10-30; pivot low 2026-01-08; pivot low 2026-06-30; pivot low 2026-07-23,5,136.46,-9.1,22.3,2026-11-16,2026-12-09,8.8,ok
+SNPS,SHORT,loose,8,pivot high 2026-08-27; pivot low 2025-12-31,4,457.33,20.2,21.1,2026-11-25,2026-12-09,2.0,ok
+OKE,SHORT,loose,9,pivot high 2026-10-14; pivot low 2026-09-04,4,93.21,14.3,5.7,2026-11-24,2026-12-09,3.4,ok
+WMT,LONG,loose,8,pivot low 2026-11-19,3,126.22,-6.7,1.4,2026-11-25,2026-12-09,23.7,ok
