@@ -1,0 +1,4 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+IVZ,LONG,loose,6,fib 78.6%; pivot high 2025-12-22; pivot high 2026-02-11; pivot high 2026-02-26,5,27.75,-8.6,7.5,2026-12-02,2026-12-11,4.9,ok
+HONA,LONG,loose,6,pivot high 2026-10-06,3,162.01,-8.6,15.3,2026-12-02,2026-12-11,3.8,ok
+BKNG,SHORT,loose,10,pivot low 2026-06-11,3,155.47,10.7,19.5,2026-11-25,2026-12-11,7.0,ok
