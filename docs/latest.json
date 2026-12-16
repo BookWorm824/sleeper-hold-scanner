@@ -1,7 +1,7 @@
 {
  "scan_date": "2026-12-14",
- "n_scanned": 639,
- "generated": "2026-12-15 10:37 AM ET",
+ "n_scanned": 632,
+ "generated": "2026-12-16 04:35 AM ET",
  "rows": [
   {
    "symbol": "KMI",
@@ -53,7 +53,7 @@
    "direction": "LONG",
    "tier": "loose",
    "count": 11,
-   "levels": "fib 38.2%; pivot high 2026-09-08; pivot low 2025-12-22; pivot low 2026-01-05; pivot low 2026-06-04; pivot low 2026-08-11; pivot low 2026-11-19",
+   "levels": "fib 38.2%; pivot high 2026-09-08; pivot low 2026-01-05; pivot low 2026-06-04; pivot low 2026-08-11; pivot low 2026-11-19",
    "n_factors": 5,
    "close": 69.67,
    "move_pct": -4.0,

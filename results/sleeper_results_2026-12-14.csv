@@ -2,7 +2,7 @@ symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,
 KMI,LONG,STRICT,7,pivot low 2026-04-17; pivot low 2026-04-27; pivot low 2026-05-07; pivot low 2026-06-01; pivot low 2026-06-18; pivot low 2026-08-04,5,31.03,-8.5,13.0,2026-12-02,2026-12-14,12.9,ok
 HONA,LONG,STRICT,7,gap up 2026-11-27,3,162.15,-9.8,0.6,2026-12-02,2026-12-14,3.6,ok
 CSCO,SHORT,STRICT,14,pivot high 2026-08-10,3,119.01,38.3,0.9,2026-11-20,2026-12-14,20.3,ok
-CMS,LONG,loose,11,fib 38.2%; pivot high 2026-09-08; pivot low 2025-12-22; pivot low 2026-01-05; pivot low 2026-06-04; pivot low 2026-08-11; pivot low 2026-11-19,5,69.67,-4.0,8.1,2026-11-25,2026-12-14,3.8,ok
+CMS,LONG,loose,11,fib 38.2%; pivot high 2026-09-08; pivot low 2026-01-05; pivot low 2026-06-04; pivot low 2026-08-11; pivot low 2026-11-19,5,69.67,-4.0,8.1,2026-11-25,2026-12-14,3.8,ok
 WRB,LONG,loose,11,fib 61.8%; pivot high 2025-12-23; pivot high 2026-08-18; pivot high 2026-09-14; pivot low 2026-10-28,5,72.78,-10.1,20.0,2026-11-25,2026-12-14,2.3,ok
 MCD,SHORT,loose,15,pivot high 2026-06-16; pivot high 2026-07-07; pivot high 2026-11-25,5,287.52,8.0,13.2,2026-11-19,2026-12-14,5.2,ok
 MTZ,LONG,loose,6,pivot low 2026-10-23,3,167.91,-18.2,13.9,2026-12-03,2026-12-14,1.6,ok
