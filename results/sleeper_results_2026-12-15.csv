@@ -1,0 +1,8 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+CPRT,SHORT,STRICT,7,gap down 2026-11-30; pivot high 2026-11-05; pivot low 2026-05-05,5,32.73,19.5,13.2,2026-12-03,2026-12-15,11.3,unknown - check manually
+CRWD,LONG,STRICT,7,pivot low 2026-10-20,3,231.75,-20.2,8.5,2026-12-03,2026-12-15,10.7,unknown - check manually
+KMI,LONG,loose,8,fib 78.6%; pivot high 2026-01-29; pivot low 2026-04-17; pivot low 2026-04-27; pivot low 2026-05-07; pivot low 2026-06-01; pivot low 2026-06-18; pivot low 2026-08-04; pivot low 2026-08-24,5,30.84,-9.0,4.8,2026-12-02,2026-12-15,13.0,unknown - check manually
+HPQ,LONG,loose,6,pivot low 2026-08-27; pivot low 2026-10-30,4,27.34,-19.4,22.3,2026-12-04,2026-12-15,14.4,unknown - check manually
+PGR,LONG,loose,12,fib 61.8%; pivot high 2026-01-12,4,220.33,-9.1,22.7,2026-11-25,2026-12-15,2.6,unknown - check manually
+PLD,SHORT,loose,15,pivot high 2026-01-05; pivot low 2026-03-09,4,127.22,6.8,8.5,2026-11-20,2026-12-15,3.6,unknown - check manually
+BRO,LONG,loose,12,pivot high 2026-07-17,3,72.43,-9.0,22.4,2026-11-25,2026-12-15,2.3,unknown - check manually
