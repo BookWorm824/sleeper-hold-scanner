@@ -8,12 +8,12 @@
 :root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0f1319);--card:light-dark(#fff,#171c24);--line:light-dark(#e5e7eb,#2a313c);--ink:light-dark(#1d2433,#e5e7eb);--mute:light-dark(#4b5563,#9ca3af);--up:light-dark(#0a7d3b,#4ade80);--upbg:light-dark(#e7f5ec,#13301f);--dn:light-dark(#c42b2b,#f87171);--dnbg:light-dark(#fbeaea,#3a1a1a);--soft:light-dark(#f1f2f4,#232a35)}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.wrap{max-width:1560px;margin:0 auto;padding:20px max(5vw,16px) 48px}
 .bar{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;flex-wrap:wrap}
 .bar b{font-size:18px}.bar span{color:var(--mute);font-size:15px}
 .upd{margin-left:auto;font-size:14px;color:var(--mute)}
 .logo{display:flex;gap:4px}.logo img{width:34px;height:34px;border-radius:50%;display:block}
-.head{margin:28px 0 18px}
+.head{margin:4px 0 18px}
 .mood{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:20px}
 .m{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;gap:14px;align-items:flex-start}
 .mi{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;flex-shrink:0;color:var(--mute);overflow:hidden}.mi img{width:48px;height:48px;border-radius:50%}
@@ -50,6 +50,21 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
 .empty{grid-column:1/-1;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:32px;text-align:center;color:var(--mute)}
 .fine{font-size:13px;color:var(--mute);margin-top:20px}
 @media(max-width:640px){.head{grid-template-columns:1fr}.upd{margin-left:0}}
+.layout{display:grid;gap:24px;align-items:start;margin-top:24px}
+@media(min-width:1100px){.layout{grid-template-columns:minmax(0,1fr) 360px}}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto}
+.bt h2{font-size:20px;margin:0 0 2px}.bt .note{font-size:13px;color:var(--mute);margin:0 0 14px}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.acc div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mute)}
+.acc strong{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.bd{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.pk{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.pk a{font-weight:700;color:var(--ink);text-decoration:none}.pk a:hover{text-decoration:underline}
+.pill{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;color:var(--card);justify-self:start}
+.pill.L{background:var(--up)}.pill.S{background:var(--dn)}
+.ret{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.ret.g{color:var(--up)}.ret.r{color:var(--dn)}
+.pk small{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.tag{font-weight:700}.tag.g{color:var(--up)}.tag.r{color:var(--dn)}
 </style>
 </head>
 <body>
@@ -59,6 +74,7 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
     <b>Signal Board</b><span>Sleeper Hold scanner</span>
     <span class="upd" id="upd">Loading…</span>
   </div>
+  <div class="layout"><main>
   <div class="head">
     <div>
       <h1 id="title">Sleeper Hold setups</h1>
@@ -78,6 +94,14 @@ h1{font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:
   </div>
   <div class="grid" id="grid" aria-live="polite"></div>
   <p class="fine">Candidates only. Check trend lines and earnings on the chart. Not financial advice.</p>
+  </main>
+  <aside class="bt" aria-labelledby="btH">
+    <h2 id="btH">How past picks did</h2>
+    <p class="note" id="btNote">Loading…</p>
+    <div class="acc" id="btAcc"></div>
+    <div id="btList"></div>
+  </aside>
+  </div>
 </div>
 <script>
 {
@@ -122,6 +146,31 @@ fetch('latest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json(
   $('upd').textContent=`Updated ${d.generated||d.scan_date}`;
   render();
 }).catch(()=>{$('upd').textContent='';$('grid').innerHTML='<div class="empty">The first scan hasn\'t run yet. Check back after 4:30 PM ET on a weekday.</div>'});
+const pct=v=>(v>0?'+':'')+(+v).toFixed(1)+'%';
+const cls=v=>v>0?'g':v<0?'r':'';
+fetch('backtest.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(b=>{
+  const w=b.summary.week,n=b.summary.now,ps=b.picks||[];
+  $('btNote').textContent=`Every pick from the last ${b.hold_days*2} trading days, scored from its close on the day it was flagged. Green means it moved the way it was flagged.`;
+  const box=(label,val,sub)=>`<div>${label}<strong>${val}</strong>${sub}</div>`;
+  $('btAcc').innerHTML=
+    box('1-week accuracy',w.n?w.accuracy+'%':'–',w.n?`${w.right} of ${w.n} right`:'needs 5 days')+
+    box('1-week avg move',w.n?`<span class="${cls(w.avg_pct)}">${pct(w.avg_pct)}</span>`:'–','in flagged direction')+
+    box('Accuracy so far',n.n?n.accuracy+'%':'–',n.n?`${n.right} of ${n.n} picks`:'')+
+    box(`Hit ${b.target_pct}% target`,n.n?n.targets:'–',n.n?`${n.stops} hit the ${b.stop_pct}% stop`:'');
+  if(!ps.length){$('btList').innerHTML='<p class="note">No past picks to score yet.</p>';return}
+  let html='',last='';
+  for(const p of ps){
+    if(p.date!==last){last=p.date;html+=`<div class="bd">Flagged ${esc(p.date)}</div>`}
+    const L=p.direction==='LONG',wk='ret5_pct' in p;
+    const main=wk?p.ret5_pct:p.ret_pct;
+    const out=p.outcome==='target'?'<span class="tag g">Target hit</span>':p.outcome==='stop'?'<span class="tag r">Stopped</span>':'Open';
+    html+=`<div class="pk"><a href="https://www.tradingview.com/chart/?symbol=${encodeURIComponent(p.symbol)}" target="_blank" rel="noopener">${esc(p.symbol)}</a>
+      <span class="pill ${L?'L':'S'}">${L?'LONG':'SHORT'}</span>
+      <span class="ret ${cls(main)}">${pct(main)}</span>
+      <small>$${esc(p.entry)} → $${esc(p.now)} · ${wk?'1 week':p.days+(p.days===1?' day':' days')}${wk&&p.days>b.hold_days?`, now ${pct(p.ret_pct)}`:''} · best ${pct(p.best_pct)} · ${out}</small></div>`;
+  }
+  $('btList').innerHTML=html;
+}).catch(()=>{$('btNote').textContent='The backtest fills in after the next daily scan.'});
 }
 </script>
 </body>

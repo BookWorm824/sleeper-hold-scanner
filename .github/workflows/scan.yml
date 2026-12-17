@@ -35,9 +35,10 @@ jobs:
         run: |
           mkdir -p results
           cp out/*.csv results/ 2>/dev/null || true
+          python backtest.py || echo "Backtest skipped"
           git config user.name "scanner-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/latest.json results
+          git add docs/latest.json docs/backtest.json results
           git commit -m "Scan results $(date -u +%F)" || echo "Nothing new"
           git push
       - uses: actions/configure-pages@v5
