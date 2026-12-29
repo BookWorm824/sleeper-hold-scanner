@@ -1,0 +1,7 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+STRC,SHORT,loose,13,gap down 2026-11-16; pivot high 2026-02-12; pivot high 2026-03-11; pivot high 2026-03-31; pivot high 2026-04-09; pivot high 2026-05-11; pivot high 2026-05-12; pivot high 2026-05-13; pivot high 2026-05-14; pivot high 2026-05-26; pivot high 2026-10-14; pivot high 2026-11-04; pivot high 2026-11-27; pivot low 2026-02-19; pivot low 2026-03-19; pivot low 2026-04-16; pivot low 2026-05-18,5,98.76,15.0,10.1,2026-12-04,2026-12-24,2.0,ok
+WFC,SHORT,loose,6,fib 38.2%; pivot low 2026-04-24,4,79.84,10.2,3.3,2026-12-15,2026-12-24,13.8,ok
+BNY,SHORT,loose,6,pivot low 2026-06-26,3,142.04,7.2,23.1,2026-12-15,2026-12-24,3.4,ok
+IVZ,SHORT,loose,6,pivot high 2026-05-14,3,28.3,8.8,17.5,2026-12-15,2026-12-24,5.0,ok
+PSX,SHORT,loose,6,pivot high 2026-12-02,3,252.81,13.2,18.7,2026-12-15,2026-12-24,3.1,ok
+ISRG,SHORT,loose,9,pivot high 2026-07-07,3,438.28,11.5,21.1,2026-12-10,2026-12-24,2.3,ok
