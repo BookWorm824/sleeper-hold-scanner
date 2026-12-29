@@ -45,11 +45,39 @@ EXCLUDE_INDUSTRY_WORDS = ("biotech", "pharma", "biological products",
 
 NASDAQ_SCREENER = ("https://api.nasdaq.com/api/screener/stocks"
                    "?tableonly=true&limit=10000&download=true")
+# Same Nasdaq screener data, republished daily on GitHub. Used when Nasdaq's own
+# site doesn't answer (it stopped responding to GitHub's servers in Dec 2026).
+MIRROR = ("https://raw.githubusercontent.com/rreichel3/US-Stock-Symbols/main/"
+          "{0}/{0}_full_tickers.json")
 
 
 # ----------------------------------------------------------------------------
 # Universe
 # ----------------------------------------------------------------------------
+def fetch_stock_rows():
+    """Raw stock list from Nasdaq, or from the GitHub mirror if Nasdaq fails."""
+    import requests
+    try:
+        r = requests.get(NASDAQ_SCREENER, timeout=30,
+                         headers={"User-Agent": "Mozilla/5.0",
+                                  "Accept": "application/json"})
+        r.raise_for_status()
+        rows = r.json()["data"]["rows"]
+        if rows:
+            print("Stock list: Nasdaq")
+            return rows
+        print("Nasdaq returned an empty stock list; using the backup list")
+    except (requests.RequestException, ValueError, KeyError, TypeError) as e:
+        print(f"Nasdaq stock list unavailable ({type(e).__name__}); using the backup list")
+    rows = []
+    for exchange in ("nasdaq", "nyse", "amex"):
+        r = requests.get(MIRROR.format(exchange), timeout=60)
+        r.raise_for_status()
+        rows += r.json()
+    print("Stock list: GitHub mirror")
+    return rows
+
+
 def load_universe(tickers_file=None):
     """Return a DataFrame with symbol, name, marketCap, sector, industry."""
     if tickers_file:
@@ -59,13 +87,7 @@ def load_universe(tickers_file=None):
         return pd.DataFrame({"symbol": syms, "name": "", "marketCap": np.nan,
                              "sector": "", "industry": ""})
 
-    import requests
-    r = requests.get(NASDAQ_SCREENER, timeout=30,
-                     headers={"User-Agent": "Mozilla/5.0",
-                              "Accept": "application/json"})
-    r.raise_for_status()
-    rows = r.json()["data"]["rows"]
-    df = pd.DataFrame(rows)
+    df = pd.DataFrame(fetch_stock_rows())
     df["marketCap"] = pd.to_numeric(df["marketCap"], errors="coerce")
     df["price"] = pd.to_numeric(df["lastsale"].str.replace("$", "", regex=False),
                                 errors="coerce")
