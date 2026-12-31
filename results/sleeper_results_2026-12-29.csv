@@ -1,0 +1,8 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+JPM,SHORT,STRICT,7,gap up 2026-12-24; pivot high 2026-05-26,4,311.19,8.4,12.7,2026-12-16,2026-12-29,7.5,ok
+VNOM,SHORT,STRICT,7,pivot low 2026-07-06,3,40.04,7.5,9.0,2026-12-16,2026-12-29,2.0,ok
+SBUX,SHORT,loose,6,pivot high 2026-05-14; pivot high 2026-07-17; pivot high 2026-07-30; pivot high 2026-08-27,5,107.82,8.4,5.4,2026-12-17,2026-12-29,7.8,ok
+HSY,SHORT,loose,6,fib 78.6%; pivot high 2026-07-06; pivot high 2026-11-25,5,179.0,10.6,24.7,2026-12-17,2026-12-29,1.7,ok
+OXY,SHORT,loose,8,fib 38.2%; pivot low 2026-07-28; pivot low 2026-08-05; pivot low 2026-11-10,5,53.34,13.0,9.1,2026-12-15,2026-12-29,9.0,ok
+CTSH,SHORT,loose,6,pivot high 2026-04-17; pivot low 2026-10-29,4,61.41,9.2,3.3,2026-12-17,2026-12-29,6.0,ok
+NTRA,LONG,loose,6,pivot low 2026-08-14; pivot low 2026-11-06,4,308.36,-10.0,8.6,2026-12-17,2026-12-29,1.7,ok
