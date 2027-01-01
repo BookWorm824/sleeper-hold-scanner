@@ -1,0 +1,4 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+MDB,SHORT,loose,11,pivot low 2026-05-27; pivot low 2026-06-25; pivot low 2026-07-24,5,285.37,15.9,18.1,2026-12-11,2026-12-30,2.1,ok
+MAR,SHORT,loose,8,pivot high 2026-06-15; pivot high 2026-10-21,4,408.38,4.8,9.2,2026-12-16,2026-12-30,1.5,ok
+EOG,SHORT,loose,8,fib 38.2%; pivot high 2026-03-30,4,149.46,12.8,23.3,2026-12-16,2026-12-30,3.3,ok
