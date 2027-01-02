@@ -1,0 +1,9 @@
+symbol,direction,tier,count,levels,n_factors,close,move_pct,body_pct,pivot_date,date,avg_vol_90d_M,earnings_check
+AMD,LONG,STRICT,7,gap up 2026-12-17; pivot low 2026-07-17; pivot low 2026-08-11,5,466.37,-11.0,21.4,2026-12-18,2026-12-31,26.9,ok
+ALAB,LONG,STRICT,7,pivot high 2026-01-20; pivot low 2026-05-08,4,193.04,-22.6,5.7,2026-12-18,2026-12-31,4.4,ok
+TXN,LONG,STRICT,7,fib 50.0%,3,283.62,-6.6,21.2,2026-12-18,2026-12-31,7.1,ok
+XOM,SHORT,loose,9,fib 50.0%; pivot high 2026-05-20; pivot high 2026-09-24,5,163.73,12.4,8.1,2026-12-16,2026-12-31,13.9,ok
+NTRA,LONG,loose,8,pivot low 2026-08-14; pivot low 2026-11-06,4,307.75,-10.6,11.1,2026-12-17,2026-12-31,1.7,ok
+BKNG,LONG,loose,12,pivot low 2026-11-25; pivot low 2026-12-17,4,145.33,-9.3,20.6,2026-12-11,2026-12-31,7.1,ok
+TEM,LONG,loose,6,pivot high 2026-07-01,3,64.15,-14.1,4.9,2026-12-21,2026-12-31,6.0,ok
+CHWY,LONG,loose,6,pivot high 2026-09-03,3,25.51,-11.1,1.7,2026-12-21,2026-12-31,9.1,ok
